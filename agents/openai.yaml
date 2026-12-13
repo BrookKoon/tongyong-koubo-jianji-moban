@@ -1,0 +1,4 @@
+interface:
+  display_name: "通用口播剪辑模版"
+  short_description: "按原片制作口播视频并同步标题、数字、资料画面与动效"
+  default_prompt: "使用 $tongyong-koubo-jianji-moban 按通用口播剪辑模版整理这条口播视频，保留原人物、原声和画面比例。"
