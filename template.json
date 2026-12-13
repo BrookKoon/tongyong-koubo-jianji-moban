@@ -1,0 +1,64 @@
+{
+  "name": "通用口播剪辑模版",
+  "version": 1,
+  "kind": "talking-head-video-template",
+  "canvas": {
+    "defaultAspectRatio": "9:16",
+    "referenceWidth": 1440,
+    "referenceHeight": 2560,
+    "referenceFps": 30,
+    "safeMarginPx": 72
+  },
+  "palette": {
+    "ink": "#121417",
+    "paper": "#F4F1E8",
+    "highlight": "#FFE7A0",
+    "source": "#B5B9BF",
+    "rule": "#9A7A4A"
+  },
+  "typography": {
+    "title": "Noto Serif SC 800",
+    "support": "Noto Sans SC 600",
+    "titleReferencePx": 100
+  },
+  "captions": {
+    "enabledByDefault": false,
+    "enabledWhenRequested": true
+  },
+  "graphics": {
+    "numericStyle": "A",
+    "numericPosition": "upper-right",
+    "numberReferencePx": 210,
+    "labelReferencePx": 36,
+    "ordinalPosition": "below-title-above-footage",
+    "dataAreaReferenceY": [650, 1710]
+  },
+  "presenterWindow": {
+    "enabledWhenUseful": true,
+    "shape": "circle",
+    "referenceDiameterPx": 420,
+    "referenceX": 948,
+    "crop": "head-shoulders-upper-body"
+  },
+  "footage": {
+    "naturalColor": true,
+    "naturalSpeed": true,
+    "repeatShotsToFill": false,
+    "preserveSourceCredit": true
+  },
+  "cover": {
+    "enabledByDefault": false,
+    "selectablePerVideo": true,
+    "aspectRatio": "3:4",
+    "referenceCanvas": {
+      "width": 1080,
+      "height": 1440
+    },
+    "openingDurationSeconds": 1.2,
+    "fit": "contain",
+    "matteColor": "#121417",
+    "originalAudioStartsAt": 0,
+    "renderer": "scripts/cover_intro.py",
+    "note": "The helper re-encodes video; it is not lossless."
+  }
+}
