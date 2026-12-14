@@ -1,6 +1,6 @@
 {
   "name": "通用口播剪辑模版",
-  "version": 1,
+  "version": 2,
   "kind": "talking-head-video-template",
   "canvas": {
     "defaultAspectRatio": "9:16",
@@ -23,7 +23,12 @@
   },
   "captions": {
     "enabledByDefault": false,
-    "enabledWhenRequested": true
+    "enabledWhenRequested": true,
+    "textColor": "#FFFFFF",
+    "outlineColor": "#000000",
+    "outlineWidthPx": 1,
+    "shadow": false,
+    "glyphOne": "vertically-centered-no-outline-no-shadow"
   },
   "graphics": {
     "numericStyle": "A",
@@ -38,13 +43,20 @@
     "shape": "circle",
     "referenceDiameterPx": 420,
     "referenceX": 948,
-    "crop": "head-shoulders-upper-body"
+    "crop": "head-shoulders-upper-body",
+    "targetFraming": "waist-when-source-allows",
+    "rejectShouldersOnly": true,
+    "reviewEveryShot": true
   },
   "footage": {
     "naturalColor": true,
     "naturalSpeed": true,
     "repeatShotsToFill": false,
-    "preserveSourceCredit": true
+    "preserveSourceCredit": true,
+    "preferNativePortrait": true,
+    "reviewPortraitCropBeforeUse": true,
+    "avoidVisibleUpscaling": true,
+    "preserveOriginalAspectIfCropDegradesQuality": true
   },
   "cover": {
     "enabledByDefault": false,
@@ -54,11 +66,63 @@
       "width": 1080,
       "height": 1440
     },
+    "style": {
+      "title": {
+        "font": "Hiragino Sans GB W6",
+        "weight": 800,
+        "x": 72,
+        "y": 38,
+        "fontSize": 110,
+        "lineGap": 109,
+        "strokeWidth": 1
+      },
+      "subtitle": {
+        "font": "Hiragino Sans GB W6",
+        "weight": 800,
+        "x": 540,
+        "y": 1036,
+        "fontSize": 76,
+        "lineGap": 89,
+        "strokeWidth": 1,
+        "alignment": "center"
+      },
+      "businessCard": {
+        "x": 74,
+        "y": 280,
+        "fontSize": 22,
+        "lineGap": 31,
+        "strokeWidth": 0,
+        "singleColumn": true,
+        "nameColor": "#FFE568",
+        "credentialColor": "#FAF9F6",
+        "background": "none"
+      }
+    },
+    "autoFit": {
+      "enabled": true,
+      "shrinkOnly": true,
+      "safeMarginPx": 72,
+      "minimumFontSize": 12,
+      "manualBaseSizesRemainSaved": true
+    },
     "openingDurationSeconds": 1.2,
     "fit": "contain",
     "matteColor": "#121417",
     "originalAudioStartsAt": 0,
+    "layoutFile": "cover-layout.json",
+    "coverGenerator": "scripts/render_cover.py",
     "renderer": "scripts/cover_intro.py",
-    "note": "The helper re-encodes video; it is not lossless."
+    "note": "Prefer compositing the opening cover inside the main render via scripts/fast_render.py to avoid an extra full-video re-encode."
+  },
+  "rendering": {
+    "macHwaccel": "videotoolbox",
+    "macCodec": "h264_videotoolbox",
+    "macHevcCodec": "hevc_videotoolbox",
+    "fallbackCodec": "libx264",
+    "segmentedCache": true,
+    "defaultSegmentSeconds": 8,
+    "parallelSegments": true,
+    "parallelBrollFetch": true,
+    "fastRenderer": "scripts/fast_render.py"
   }
 }
